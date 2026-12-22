@@ -59,3 +59,11 @@ The output contains the identifier, 1-based data record number, status, unit, si
 | `2` | File/encoding error, malformed CSV, wrong headers/column count, empty table, or an output-file conflict. No measurement report is written for input format failures. |
 
 With `-o`, the complete input is checked before the output file is created. The program keeps the small batch report in memory. It is intended for measurement sheets, not large data pipelines. It does not evaluate desk strength, monitor weight, torque, installation safety or product suitability.
+
+## Interactive lesson
+
+Open the [interactive lesson](https://admasemma9-code.github.io/desk-clamp-clearance/) for a side-section diagram of the depth overlap and a matching CSV input row to copy. The page works offline after saving it locally. Calculations run in your browser without network requests.
+
+## License
+
+[MIT](LICENSE).
