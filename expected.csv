@@ -1,0 +1,5 @@
+measurement_id,record,status,unit,clearance,error
+inch-shortfall,1,shortfall,in,-1,
+millimeter-boundary,2,boundary,mm,0,
+millimeter-margin,3,positive_margin,mm,15,
+decimal-margin,4,positive_margin,in,0.1,
