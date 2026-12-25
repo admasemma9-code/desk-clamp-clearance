@@ -64,6 +64,8 @@ With `-o`, the complete input is checked before the output file is created. The 
 
 Open the [interactive lesson](https://admasemma9-code.github.io/desk-clamp-clearance/) for a side-section diagram of the depth overlap and a matching CSV input row to copy. The page works offline after saving it locally. Calculations run in your browser without network requests.
 
+For the armrest-to-rail and clamp-pad formulas together, see the [Arm-Rail & Desk-Clamp Clearance Quick Reference](https://admasemma9-code.github.io/desk-clamp-clearance/reference.html).
+
 ## License
 
 [MIT](LICENSE).
