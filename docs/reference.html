@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two formulas for measuring chair armrest clearance and monitor-arm clamp pad depth, with examples and a citable definition.">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://admasemma9-code.github.io/desk-clamp-clearance/reference.html">
+  <link rel="icon" href="data:,">
+  <title>Arm-Rail &amp; Desk-Clamp Clearance Quick Reference | Rebabee</title>
+  <style>
+    :root{--ink:#183436;--muted:#506363;--paper:#f6f5ef;--line:#d1dbd4;--accent:#00695f}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+    main{max-width:66rem;margin:auto;padding:clamp(1rem,5vw,3.5rem)}
+    h1,h2,p{margin:0}
+    h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.08;letter-spacing:-.045em;max-width:15ch;margin:1.4rem 0 1rem}
+    h2{font-size:1.24rem;line-height:1.25}
+    p+p{margin-top:.75rem}
+    a{color:var(--accent);text-underline-offset:.18em}
+    :is(a,button,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .intro{max-width:59ch;color:var(--muted)}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0}
+    .check{padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--line);background:#fff;border-radius:.7rem}
+    .equation{font-weight:700;line-height:1.4;margin:.85rem 0;padding:.68rem .8rem;border-left:3px solid var(--accent);background:#edf5f1;overflow-wrap:anywhere}
+    ul{margin:.75rem 0;padding-left:1.2rem}
+    li+li{margin-top:.4rem}
+    .citation{border-top:1px solid var(--line);padding-top:1.2rem}
+    .citation blockquote{margin:.65rem 0 1rem;max-width:68ch;color:var(--muted)}
+    button,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:#fff;border-radius:.4rem}
+    button{padding:.45rem .8rem;min-height:44px;cursor:pointer}
+    button:hover{border-color:var(--accent)}
+    textarea{display:block;margin:.75rem 0;padding:.65rem;width:min(100%,47rem);min-height:9rem}
+    [hidden]{display:none}
+    [role=status]{min-height:1.65em;margin:.5rem 0;color:var(--muted)}
+    @media(max-width:42rem){.checks{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./">Back to the clamp clearance lesson</a>
+    <h1>Arm-Rail &amp; Desk-Clamp Clearance Quick Reference</h1>
+    <p class="intro">Measure both distances in the same unit and at the spot where the chair or clamp will go.</p>
+
+    <div class="checks">
+      <section class="check" aria-labelledby="arm-heading">
+        <h2 id="arm-heading">Chair armrest and desk rail</h2>
+        <p class="equation">Vertical clearance = H<sub>rail</sub> − H<sub>arm</sub></p>
+        <p>H<sub>rail</sub> is the height from the floor to the underside of the lowest rail, lip or other obstruction in the armrests’ path. H<sub>arm</sub> is the height from the same floor to the top of the higher armrest, with the chair set for use.</p>
+        <ul>
+          <li><strong>26 in − 27 in = −1 in.</strong> The armrest is 1 in too high where the two overlap.</li>
+          <li><strong>28 in − 27 in = +1 in.</strong> There is 1 in of vertical margin. Check the opening width and how far the chair can slide under the desk.</li>
+        </ul>
+        <p>At 0 in, allow for measurement error and the movement of the chair or desk.</p>
+        <p>Compare your measurements with the <a href="https://rebabee.com/ergonomic-chair-fit-calculator/#calc-arm-clearance">ergonomic chair and arm-rail clearance calculator</a>.</p>
+      </section>
+      <section class="check" aria-labelledby="clamp-heading">
+        <h2 id="clamp-heading">Monitor-arm clamp pad</h2>
+        <p class="equation">Clearance = available underside depth − lower pad contact depth</p>
+        <p>Measure inward from the rear edge to the first rail, lip or tray across the pad’s intended contact area. Measure the full lower pad in the same direction.</p>
+        <ul>
+          <li><strong>2 in − 3 in = −1 in.</strong> The pad extends 1 in beyond the measured clear surface.</li>
+          <li><strong>0 in</strong> leaves no allowance. A positive result gives the margin along this depth only.</li>
+        </ul>
+        <p>Check the pad’s full contact area, the desktop’s thickness and material, and the manufacturer’s mounting and load requirements.</p>
+        <p>Use the <a href="https://rebabee.com/monitor-arm-desk-clamp-checker/">monitor arm desk clamp checker</a> for the remaining dimensions.</p>
+      </section>
+    </div>
+
+    <section class="citation" aria-labelledby="citation-heading">
+      <h2 id="citation-heading">Citation snippet</h2>
+      <blockquote id="citation">Rebabee, “Arm-Rail &amp; Desk-Clamp Clearance Quick Reference” (accessed 2026-12-25). Arm-rail vertical clearance is floor-to-lowest-obstruction height minus floor-to-higher-armrest height. Desk-clamp pad clearance is available underside depth minus lower pad contact depth.</blockquote>
+      <button id="copy" type="button" hidden>Copy citation</button>
+      <textarea id="copy-field" aria-label="Citation text" readonly hidden></textarea>
+      <p id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <script>
+    "use strict";
+
+    const button = document.querySelector("#copy");
+    const citation = document.querySelector("#citation");
+    const field = document.querySelector("#copy-field");
+    const status = document.querySelector("#copy-status");
+
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const text = citation.textContent.trim();
+
+      try {
+        await navigator.clipboard.writeText(text);
+        field.hidden = true;
+        status.textContent = "Citation copied.";
+      } catch {
+        field.value = text;
+        field.hidden = false;
+        field.focus();
+        field.select();
+        status.textContent = "Citation selected. Use your device’s Copy command.";
+      }
+    });
+  </script>
+</body>
+</html>
